@@ -36,7 +36,6 @@ import time
 HOSTS = os.environ.get("YB_HOSTS", "192.168.1.152,192.168.20.152").split(",")
 HOST = HOSTS[0]
 def pick_host():
-    """Camera roams between main Wi-Fi (.1.152) and IoT Wi-Fi (.20.152); use whichever answers on 554."""
     global HOST
     import socket as _s
     for h in HOSTS:
@@ -111,8 +110,8 @@ class Publisher:
     """ffmpeg reading Annex-B on stdin, publishing RTSP to go2rtc.
 
     Runs in its own thread behind a bounded queue so a slow/dead ffmpeg or a
-    restarting go2rtc never blocks reading from the camera (the camera drops
-    the session if we stop reading). Frames are dropped while ffmpeg is down.
+    restarting go2rtc won't blocks reading from the camera (the camera drops
+    the session). Frames are dropped while ffmpeg is down.
     """
 
     def __init__(self):
